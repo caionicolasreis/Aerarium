@@ -12,4 +12,4 @@ SELECT
 	id_status,
 	obs
 FROM movimentacoes
-ORDER BY data_evento DESC, id 
+ORDER BY data_evento DESC;
