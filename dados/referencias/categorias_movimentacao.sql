@@ -3,8 +3,8 @@
 --
 
 
--- Dumped from database version 18.3
--- Dumped by pg_dump version 18.3
+-- Dumped from database version 18.6
+-- Dumped by pg_dump version 18.6
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -47,7 +47,6 @@ INSERT INTO public.cat_mov VALUES (34, 'Transporte', 2, NULL);
 INSERT INTO public.cat_mov VALUES (35, 'Saúde', 2, NULL);
 INSERT INTO public.cat_mov VALUES (36, 'Cuidados pessoais', 2, NULL);
 INSERT INTO public.cat_mov VALUES (37, 'Aprendizado', 2, NULL);
-INSERT INTO public.cat_mov VALUES (38, 'Lazer', 2, NULL);
 INSERT INTO public.cat_mov VALUES (39, 'Assinaturas', 2, NULL);
 INSERT INTO public.cat_mov VALUES (40, 'Serviços', 2, NULL);
 INSERT INTO public.cat_mov VALUES (41, 'Vestuário', 2, NULL);
@@ -93,7 +92,6 @@ INSERT INTO public.cat_mov VALUES (60, 'Curso / Certificação', 37, NULL);
 INSERT INTO public.cat_mov VALUES (61, 'Livro técnico / Material', 37, NULL);
 INSERT INTO public.cat_mov VALUES (62, 'Livro / Leitura geral', 37, NULL);
 INSERT INTO public.cat_mov VALUES (63, 'Produtividade / Trabalho', 39, NULL);
-INSERT INTO public.cat_mov VALUES (64, 'Entretenimento', 39, NULL);
 INSERT INTO public.cat_mov VALUES (65, 'Saúde / Bem-estar', 39, NULL);
 INSERT INTO public.cat_mov VALUES (66, 'Infraestrutura', 39, NULL);
 INSERT INTO public.cat_mov VALUES (67, 'Hardware', 42, NULL);
@@ -126,13 +124,24 @@ INSERT INTO public.cat_mov VALUES (99, 'Institucional', 96, NULL);
 INSERT INTO public.cat_mov VALUES (100, 'Pessoal', 96, NULL);
 INSERT INTO public.cat_mov VALUES (47, 'Impostos', NULL, NULL);
 INSERT INTO public.cat_mov VALUES (113, 'INSS', 47, NULL);
+INSERT INTO public.cat_mov VALUES (114, 'API / Serviços', 42, NULL);
+INSERT INTO public.cat_mov VALUES (115, 'Instalações / Equipamentos', 33, NULL);
+INSERT INTO public.cat_mov VALUES (116, 'Escritório', 2, NULL);
+INSERT INTO public.cat_mov VALUES (117, 'Entretenimento', 2, NULL);
+INSERT INTO public.cat_mov VALUES (118, 'Música', 117, NULL);
+INSERT INTO public.cat_mov VALUES (120, 'Jogos de azar', 117, NULL);
+INSERT INTO public.cat_mov VALUES (121, 'Eventos e apresentações', 117, NULL);
+INSERT INTO public.cat_mov VALUES (122, 'Audiovisual', 117, NULL);
+INSERT INTO public.cat_mov VALUES (123, 'Outros', 117, NULL);
+INSERT INTO public.cat_mov VALUES (124, 'Passeios e atividades', 117, NULL);
+INSERT INTO public.cat_mov VALUES (119, 'Gaming', 117, NULL);
 
 
 --
 -- Name: cat_mov_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.cat_mov_id_seq', 113, true);
+SELECT pg_catalog.setval('public.cat_mov_id_seq', 124, true);
 
 
 --
