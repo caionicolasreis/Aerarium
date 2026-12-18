@@ -22,7 +22,7 @@ WITH
 			conta_destino,
 			SUM(valor) AS entrada
 		FROM movimentacoes
-		WHERE conta_destino IS NOT NULL
+		WHERE conta_destino IS NOT NULL AND id_status = 1
 		GROUP BY conta_destino
 	),
 	saidas AS (
@@ -30,7 +30,7 @@ WITH
 			conta_origem,
 			SUM(valor) AS saida
 		FROM movimentacoes
-		WHERE conta_origem IS NOT NULL
+		WHERE conta_origem IS NOT NULL AND id_status = 1
 		GROUP BY conta_origem
 	)
 SELECT

@@ -32,7 +32,8 @@ WITH
 		WHERE
 			m.id_bem IS NOT NULL AND
 			m.id_cat IN(10, 11, 26, 27, 28, 29, 30, 31, 83, 112) AND -- 11 = reajuste negativo; 10 = reajuste positivo
-			b.encerrado_em IS NULL
+			b.encerrado_em IS NULL AND
+			m.id_status = 1
 		GROUP BY id_bem
 	), provisionado AS ( -- Procurando por provisionado [agrupado] por bem
 		SELECT

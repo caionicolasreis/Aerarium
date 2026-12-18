@@ -36,7 +36,8 @@ WITH divida AS ( -- Dividas totais
 		(m.conta_origem IS NULL AND m.conta_destino IS NULL) AND
 		m.id_compromisso IS NOT NULL AND
 		c.id_natureza = 1 AND
-		m.id_cat != 3 -- Estorno de dívida (Pai: 4, Amortização)
+		m.id_cat != 3 AND -- Estorno de dívida (Pai: 4, Amortização)
+		m.id_status = 1
 ), amortizado AS ( -- Valor já amortizado
 	SELECT SUM(m.valor) AS amortizado
 	FROM movimentacoes m
@@ -45,7 +46,8 @@ WITH divida AS ( -- Dividas totais
 		(m.conta_origem IS NOT NULL AND m.conta_destino IS NULL) AND
 		m.id_compromisso IS NOT NULL AND
 		c.id_natureza = 1 AND
-		m.id_cat = 19 -- Pagamento (Pai: 4, Amortização)
+		m.id_cat = 19 AND -- Pagamento (Pai: 4, Amortização)
+		m.id_status = 1
 ), estornado AS ( -- Valor estornado à fatura
 	SELECT SUM(m.valor) AS estornado
 	FROM movimentacoes m
@@ -54,13 +56,15 @@ WITH divida AS ( -- Dividas totais
 		(m.conta_origem IS NULL AND m.conta_destino IS NULL) AND
 		m.id_compromisso IS NOT NULL AND
 		c.id_natureza = 1 AND
-		m.id_cat = 3 -- Estorno de dívida (Pai: 4, Amortização)
+		m.id_cat = 3 AND -- Estorno de dívida (Pai: 4, Amortização)
+		m.id_status = 1
 ), provisionado AS ( -- Quanto ja foi provisionado para cobrir as dívidas restantes
-	-- TODO: conta 9 (provisão de cartões) é um ID temporário. Substituir por lookup
+	-- TODO: conta 7 (provisão de cartões) é um ID temporário. Substituir por lookup
 	--       dinâmico quando contas forem padronizadas entre instâncias.
 	SELECT
-		(SUM(CASE WHEN conta_destino = 9 THEN valor ELSE 0 END) - SUM(CASE WHEN conta_origem = 9 THEN valor ELSE 0 END)) AS provisionado
+		(SUM(CASE WHEN conta_destino = 7 THEN valor ELSE 0 END) - SUM(CASE WHEN conta_origem = 7 THEN valor ELSE 0 END)) AS provisionado
 	FROM movimentacoes
+	WHERE movimentacoes.id_status = 1
 )
 SELECT
 	d.divida,

@@ -48,7 +48,8 @@ FROM meses_reais mr
 CROSS JOIN vw_categorias_completas cc -- Produto cartesiano relevante. Capado na série máxima de 5 anos.
 LEFT JOIN movimentacoes m ON
 	cc.id_cat = m.id_cat AND -- Alinhando tabelas por categoria
-	mr.mes = DATE_TRUNC('month', m.data_liquidacao) -- Alinhando tabelas por mês
+	mr.mes = DATE_TRUNC('month', m.data_liquidacao) AND -- Alinhando tabelas por mês
+	m.id_status = 1
 WHERE cc.pai IN ('Receita', 'Gasto', 'Crédito', 'Manutenção de bem', 'Imposto')
 GROUP BY cc.id_cat, cc.pai, cc.filho, cc.neto, mr.mes
 ORDER BY pai, filho, neto, mes; -- Desperdício numa view, mas presente para faciltiar manutenção

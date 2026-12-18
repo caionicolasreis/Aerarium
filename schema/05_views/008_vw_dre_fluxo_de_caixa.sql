@@ -34,7 +34,8 @@ FROM meses_reais mr
 CROSS JOIN vw_categorias_completas cc
 LEFT JOIN movimentacoes m ON
 	cc.id_cat = m.id_cat AND
-	mr.mes = DATE_TRUNC('month', m.data_liquidacao)
+	mr.mes = DATE_TRUNC('month', m.data_liquidacao) AND
+	m.id_status = 1
 WHERE
 	cc.pai IN ('Receita', 'Gasto', 'Crédito', 'Manutenção de bem', 'Aquisição de bem', 'Venda de bem', 'Imposto') AND
 	cc.filho != 'Depreciação'

@@ -34,7 +34,7 @@ WITH
 			SUM(valor) AS entrada,
 			DATE_TRUNC('month', data_liquidacao) mes
 		FROM movimentacoes
-		WHERE conta_destino IS NOT NULL --
+		WHERE conta_destino IS NOT NULL AND id_status = 1
 		GROUP BY conta_destino, mes
 	),
 	saidas AS ( -- Valor de saída por mês por conta
@@ -43,7 +43,7 @@ WITH
 			SUM(valor) AS saida,
 			DATE_TRUNC('month', data_liquidacao) mes
 		FROM movimentacoes
-		WHERE conta_origem IS NOT NULL
+		WHERE conta_origem IS NOT NULL AND id_status = 1
 		GROUP BY conta_origem, mes
 	)
 SELECT
