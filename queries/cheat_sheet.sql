@@ -30,7 +30,7 @@ SELECT * FROM cotacoes ORDER BY id;
 -- TABELAS DE REFERÊNCIAS
 SELECT * FROM cat_mov ORDER BY nome;
 
-SELECT * FROM naturezas_compromissos ORDER by  id;
+SELECT * FROM naturezas_compromissos ORDER by id;
 
 SELECT * FROM tipos_entidades ORDER BY id;
 
@@ -53,6 +53,6 @@ SELECT * FROM vw_controle_dividas_cartoes;
 
 SELECT * FROM vw_controle_depreciacoes ORDER BY id_bem;
  
-SELECT * FROM vw_dre_contabil ORDER BY pai, filho NULLS FIRST, neto NULLS FIRST;
+SELECT * FROM vw_dre_contabil ORDER BY pai, filho NULLS FIRST, neto NULLS FIRST, mes;
 
 SELECT * FROM vw_dre_fluxo_de_caixa ORDER BY pai, filho NULLS FIRST, neto NULLS FIRST;
